@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 129 54" width="1032" height="432">
+  <defs>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ea" stop-opacity="0.26"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.08"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3d" stop-opacity="1"/><stop offset="1" stop-color="#101012" stop-opacity="1"/></linearGradient>
+    <g id="half">
+      <circle cx="29.5" cy="27.5" r="24.5" fill="url(#lens)"/>
+      <path d="M14 17c4-7 11-10 18-10L18 34c-4-5-6-11-4-17Z" fill="#fff" opacity=".22"/>
+      <circle cx="29.5" cy="27.5" r="24.5" fill="none" stroke="url(#metal)" stroke-width="2"/>
+      <path d="M6 20C4 18 2.5 18 .5 19v3.5c1.5-1 3-.8 4.7.4Z" fill="url(#metal)"/>
+    </g>
+  </defs>
+  <use href="#half"/>
+  <use href="#half" transform="translate(129 0) scale(-1 1)"/>
+  <path d="M53.5 23c4-5.5 18-5.5 22 0" fill="none" stroke="url(#metal)" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "name": "frame-fit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Shopify theme section that shows glasses on the shopper's own face, in their real size.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node test/serve.js",
+    "test": "node --test test/*.test.js",
+    "check": "node test/theme-check.js"
+  },
+  "devDependencies": {
+    "@shopify/theme-check-node": "4.2.0",
+    "playwright-core": "^1.55.0"
+  }
+}

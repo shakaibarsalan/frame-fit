@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 50" width="1072" height="400">
+  <defs>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16181d" stop-opacity="0.93"/><stop offset="1" stop-color="#3b424d" stop-opacity="0.72"/></linearGradient>
+    <linearGradient id="acetate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b2f" stop-opacity="1"/><stop offset="1" stop-color="#0c0c0e" stop-opacity="1"/></linearGradient>
+    <g id="half">
+      <path d="M10 9.5C22 6.5 44 6.5 56 9c2.5 9-1 25-7 31.5-10 4.5-25 4.5-34 0C8.5 34 5.5 18 10 9.5Z" fill="url(#lens)"/>
+      <path d="M15 12c7-1.5 14-1.8 20-1.7L22 35c-5-5-8-14-7-23Z" fill="#fff" opacity=".09"/>
+      <path d="M10 9.5C22 6.5 44 6.5 56 9c2.5 9-1 25-7 31.5-10 4.5-25 4.5-34 0C8.5 34 5.5 18 10 9.5Z" fill="none" stroke="url(#acetate)" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M11 5.5C7 4.5 3 4.5.5 6v8c3 .5 5.5 1.5 7 4Z" fill="url(#acetate)"/>
+      <path d="M8 6.5C24 3 46 3.5 60 7.5l-1 4C45 8 24 8 9 11Z" fill="url(#acetate)"/>
+      <circle cx="4.5" cy="9.5" r=".9" fill="#cfcfd4"/>
+    </g>
+  </defs>
+  <use href="#half"/>
+  <use href="#half" transform="translate(134 0) scale(-1 1)"/>
+  <path d="M57 8.5c6-2.5 14-2.5 20 0l1.5 9c-6-5.5-17-5.5-23 0Z" fill="url(#acetate)"/>
+</svg>

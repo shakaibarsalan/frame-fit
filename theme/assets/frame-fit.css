@@ -1,0 +1,37 @@
+.frame-fit { --accent: var(--frame-fit-accent, #17352f); display: block; }
+.frame-fit__button {
+  min-height: 44px; padding: 0 18px; border: 1px solid var(--accent); border-radius: 6px;
+  background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer;
+}
+.frame-fit__button--main { background: var(--accent); color: #fff; }
+.frame-fit__button:focus-visible, .frame-fit__frame:focus-visible, .frame-fit__x:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.frame-fit__dialog {
+  width: min(460px, 100vw); max-width: none; max-height: 100dvh; margin: auto; padding: 16px; border: 0; border-radius: 12px;
+  overflow: auto; background: #fff; color: #1b1b1b; font: inherit;
+}
+.frame-fit__dialog::backdrop { background: rgb(0 0 0 / .55); }
+.frame-fit__dialog [hidden] { display: none; }
+.frame-fit__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.frame-fit__top h2 { margin: 0; font-size: 1.15rem; line-height: 1.2; }
+.frame-fit__x { width: 44px; height: 44px; margin: -10px -10px -10px 0; border: 0; background: none; color: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+
+.frame-fit__stage {
+  display: grid; place-items: center; aspect-ratio: 4 / 5; max-height: 56dvh; margin: 0 auto;
+  border-radius: 8px; overflow: hidden; background: #eceeed;
+}
+.frame-fit__stage canvas { width: 100%; height: 100%; object-fit: contain; }
+.frame-fit__intro { max-width: 26ch; margin: 0; text-align: center; }
+.frame-fit__status { min-height: 2.8em; margin: 10px 0; font-size: .95rem; line-height: 1.4; }
+.frame-fit__status[data-state='noFace'], .frame-fit__status[data-state='failed'], .frame-fit__status[data-state='noCamera'] { color: #9a2a1b; }
+
+.frame-fit__frames { display: flex; gap: 8px; margin-bottom: 12px; padding: 3px; overflow-x: auto; }
+.frame-fit__frame {
+  flex: 0 0 96px; display: grid; gap: 6px; justify-items: center; padding: 10px 6px 8px;
+  border: 1px solid #cfd4d2; border-radius: 8px; background: #fff; color: inherit; font: inherit; font-size: .8rem; cursor: pointer;
+}
+.frame-fit__frame img { width: 76px; height: 30px; object-fit: contain; }
+.frame-fit__frame[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.frame-fit__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.frame-fit__actions .frame-fit__button { flex: 1 1 auto; }
+.frame-fit__setup { padding: 14px; border: 1px dashed #9aa5a1; border-radius: 8px; }

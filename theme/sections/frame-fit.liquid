@@ -1,0 +1,76 @@
+{%- comment -%}
+  Shows a "See it on you" button on a product page.
+  Each frame needs two product metafields:
+    custom.tryon_image  File (image): the frame from the front, transparent background, cut to its edges
+    custom.frame_size   Single line text: the numbers printed inside the frame, such as 52-18-140
+  Optional: custom.frame_width  Decimal: total width in mm, if the shop has measured it
+{%- endcomment -%}
+
+{%- liquid
+  assign meta = product.metafields.custom
+  assign picture = meta.tryon_image.value
+-%}
+
+{%- if picture != blank -%}
+  {{ 'frame-fit.css' | asset_url | stylesheet_tag }}
+  <div class="page-width">
+    <frame-fit class="frame-fit" style="--frame-fit-accent: {{ section.settings.accent }}">
+      <button type="button" class="frame-fit__button frame-fit__button--main" data-open>
+        {{- section.settings.button | escape -}}
+      </button>
+      <script type="application/json" data-frames>
+        [
+          {
+            "name": {{ product.title | json }},
+            "image": {{ picture | image_url: width: 1200 | json }},
+            "size": {{ meta.frame_size.value | json }},
+            "width": {{ meta.frame_width.value | json }}
+          }
+          {%- for item in section.settings.more.products limit: 12 -%}
+            {%- assign other = item.metafields.custom -%}
+            {%- if item.id != product.id and other.tryon_image.value != blank -%}
+              ,{
+                "name": {{ item.title | json }},
+                "image": {{ other.tryon_image.value | image_url: width: 1200 | json }},
+                "size": {{ other.frame_size.value | json }},
+                "width": {{ other.frame_width.value | json }}
+              }
+            {%- endif -%}
+          {%- endfor -%}
+        ]
+      </script>
+      <script type="application/json" data-text>
+        {
+          "title": {{ section.settings.button | json }},
+          "intro": {{ section.settings.intro | json }}
+        }
+      </script>
+    </frame-fit>
+  </div>
+  <script type="module" src="{{ 'frame-fit.js' | asset_url }}"></script>
+{%- elsif request.design_mode -%}
+  <div class="page-width">
+    <p class="frame-fit__setup">
+      Try-on: this product has no picture yet. Add the metafields custom.tryon_image and custom.frame_size.
+    </p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Glasses try-on",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "button", "label": "Button", "default": "See it on you" },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Text before the camera starts",
+      "default": "Use your camera or a photo. Your picture stays on this device."
+    },
+    { "type": "collection", "id": "more", "label": "More frames to try", "info": "Shoppers can switch between them without leaving the page." },
+    { "type": "color", "id": "accent", "label": "Button color", "default": "#17352f" }
+  ],
+  "presets": [{ "name": "Glasses try-on" }]
+}
+{% endschema %}

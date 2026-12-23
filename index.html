@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>frame-fit: try glasses on your own face, in their real size</title>
+<meta name="description" content="A Shopify theme section that shows sunglasses and eyeglasses on the shopper's own face. It runs in the browser and the picture never leaves the device.">
+<link rel="icon" href="demo/frames/round.svg" type="image/svg+xml">
+<meta property="og:title" content="Try glasses on your own face, in their real size">
+<meta property="og:image" content="https://shakaibarsalan.github.io/frame-fit/demo/result.jpg">
+<link rel="stylesheet" href="theme/assets/frame-fit.css">
+<style>
+  :root { --ink: #17211e; --quiet: #5b6763; --line: #dde2e0; --accent: #17352f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.55 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  header { display: grid; grid-template-columns: 1fr minmax(0, 330px); gap: 32px 56px; align-items: center; padding: 48px 0 44px; }
+  header > img { width: 100%; height: auto; border-radius: 10px; }
+  @media (max-width: 760px) { header { grid-template-columns: 1fr; padding-top: 32px; } header > img { max-width: 330px; } }
+  h1 { text-wrap: balance; margin: 0 0 14px; font-size: clamp(2rem, 5.4vw, 3.4rem); line-height: 1.06; letter-spacing: -.02em; }
+  header p { max-width: 56ch; margin: 0 0 22px; color: var(--quiet); font-size: 1.08rem; }
+  .shop { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .product { display: grid; gap: 4px; padding: 26px 20px 20px; border: 1px solid var(--line); border-radius: 10px; }
+  .product img { width: 100%; height: 92px; object-fit: contain; margin-bottom: 18px; }
+  .product h2 { margin: 0; font-size: 1.05rem; }
+  .product p { margin: 0 0 14px; color: var(--quiet); font-size: .94rem; }
+  section.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 40px; padding: 56px 0; }
+  .how h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .how p { margin: 0; color: var(--quiet); }
+  footer { padding: 22px 0 48px; border-top: 1px solid var(--line); color: var(--quiet); font-size: .94rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>Try glasses on your own face, in their real size</h1>
+      <p>A section for Shopify themes. The shopper presses one button, uses the camera or a photo, and sees the frame as wide as it really is. The picture never leaves their device.</p>
+      <frame-fit class="frame-fit" data-sample="demo/sample-face.jpg">
+        <button type="button" class="frame-fit__button frame-fit__button--main" data-open>See it on you</button>
+        <script type="application/json" data-frames>
+          [
+            { "name": "Aviator", "image": "demo/frames/aviator.svg", "size": "58-14-140", "width": 140 },
+            { "name": "Square", "image": "demo/frames/square.svg", "size": "52-18-145", "width": 134 },
+            { "name": "Round", "image": "demo/frames/round.svg", "size": "49-21-145", "width": 129, "eyeLine": 0.46 },
+            { "name": "Cat eye", "image": "demo/frames/cat-eye.svg", "size": "54-16-140", "width": 136 }
+          ]
+        </script>
+      </frame-fit>
+    </div>
+    <img src="demo/result.jpg" width="800" height="1000" alt="The sample face wearing the black square sunglasses, drawn 134 mm wide">
+  </header>
+
+  <div class="shop" aria-label="Sample products">
+    <article class="product"><img src="demo/frames/aviator.svg" alt="Gold aviator sunglasses, seen from the front"><h2>Aviator</h2><p>58-14-140 &middot; 140 mm wide</p><button type="button" class="frame-fit__button frame-fit" data-frame="0">See it on you</button></article>
+    <article class="product"><img src="demo/frames/square.svg" alt="Black square sunglasses, seen from the front"><h2>Square</h2><p>52-18-145 &middot; 134 mm wide</p><button type="button" class="frame-fit__button frame-fit" data-frame="1">See it on you</button></article>
+    <article class="product"><img src="demo/frames/round.svg" alt="Thin black round eyeglasses, seen from the front"><h2>Round</h2><p>49-21-145 &middot; 129 mm wide</p><button type="button" class="frame-fit__button frame-fit" data-frame="2">See it on you</button></article>
+    <article class="product"><img src="demo/frames/cat-eye.svg" alt="Brown cat eye sunglasses, seen from the front"><h2>Cat eye</h2><p>54-16-140 &middot; 136 mm wide</p><button type="button" class="frame-fit__button frame-fit" data-frame="3">See it on you</button></article>
+  </div>
+
+  <section class="how">
+    <div><h3>How it knows the size</h3><p>The coloured part of the eye is about 11.7&nbsp;mm wide in nearly every adult. It works as a ruler in any face photo, so a 140&nbsp;mm frame is drawn 140&nbsp;mm wide.</p></div>
+    <div><h3>What the shop adds</h3><p>One front picture of the frame with a transparent background, and the numbers printed inside it, such as 52-18-140.</p></div>
+    <div><h3>What the shopper is told</h3><p>If the frame suits the distance between their eyes, or is too wide or too narrow. It helps to choose a size. It is not a measurement for making lenses.</p></div>
+  </section>
+</main>
+<footer><div class="wrap">Made by <a href="https://shakaib.dev">Shakaib Arsalan</a> &middot; <a href="https://github.com/shakaibarsalan/frame-fit">Code and setup</a> &middot; The sample face is computer-made, not a real person.</div></footer>
+<script type="module" src="theme/assets/frame-fit.js"></script>
+<script type="module">
+  const fit = document.querySelector('frame-fit');
+  document.querySelectorAll('[data-frame]').forEach((button) =>
+    button.addEventListener('click', () => fit.open(Number(button.dataset.frame))));
+</script>
+</body>
+</html>

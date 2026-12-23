@@ -13,7 +13,7 @@ A section for Shopify themes that lets shoppers try glasses on their own face, w
 
 ## Add it to a theme
 
-1. In Shopify, open **Online Store → Themes → Edit code** and add the three files from [`theme`](theme): `sections/frame-fit.liquid`, `assets/frame-fit.js` and `assets/frame-fit.css`. (`locales` is only there for Theme Check.)
+1. In Shopify, open **Online Store → Themes → Edit code** and add the four files from [`theme`](theme): `sections/frame-fit.liquid`, `snippets/frame-fit-frame.liquid`, `assets/frame-fit.js` and `assets/frame-fit.css`. (`locales` is only there for Theme Check.)
 2. Under **Settings → Custom data → Products**, add two metafields:
 
    | Name and key | Type | What goes in |
@@ -21,7 +21,7 @@ A section for Shopify themes that lets shoppers try glasses on their own face, w
    | `custom.tryon_image` | File (image) | The frame from the front, on a transparent background, cut to its edges |
    | `custom.frame_size` | Single line text | The numbers printed inside the frame, such as `52-18-140` |
 
-   If you know the total width of a frame, put it in a third one, `custom.frame_width` (decimal, in mm). Otherwise it is worked out from the two lenses, the bridge and 5 mm for the rim on each side.
+   The second one is not needed for products that already have the size in their description, as in "Size: 52□18". If you know the total width of a frame, put it in a third one, `custom.frame_width` (decimal, in mm). Otherwise it is worked out from the two lenses, the bridge and 5 mm for the rim on each side.
 3. In the theme editor, open a product page and add the section **Glasses try-on**. Pick a collection there if shoppers should be able to switch to other frames.
 
 A product without a try-on picture shows nothing, so you can start with a few.
@@ -59,7 +59,7 @@ All texts can be replaced with a second JSON block, `data-text`, for a shop in a
 ```bash
 npm install
 npm start          # the demo page on http://localhost:4173
-npm test           # the geometry, then the demo page in Chrome with the sample face
+npm test           # the geometry, the Liquid, then the demo page in Chrome with the sample face
 npm run check      # Shopify's Theme Check on the section
 ```
 

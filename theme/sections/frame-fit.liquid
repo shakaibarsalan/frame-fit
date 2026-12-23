@@ -1,17 +1,13 @@
 {%- comment -%}
   Shows a "See it on you" button on a product page.
-  Each frame needs two product metafields:
+  Product metafields:
     custom.tryon_image  File (image): the frame from the front, transparent background, cut to its edges
-    custom.frame_size   Single line text: the numbers printed inside the frame, such as 52-18-140
-  Optional: custom.frame_width  Decimal: total width in mm, if the shop has measured it
+    custom.frame_size   Single line text: the numbers printed inside the frame, such as 52-18-140.
+                        Not needed when the description has them, as in "Size: 52□18"
+    custom.frame_width  Optional, decimal: total width in mm, if the shop has measured it
 {%- endcomment -%}
 
-{%- liquid
-  assign meta = product.metafields.custom
-  assign picture = meta.tryon_image.value
--%}
-
-{%- if picture != blank -%}
+{%- if product.metafields.custom.tryon_image.value != blank -%}
   {{ 'frame-fit.css' | asset_url | stylesheet_tag }}
   <div class="page-width">
     <frame-fit class="frame-fit" style="--frame-fit-accent: {{ section.settings.accent }}">
@@ -20,21 +16,10 @@
       </button>
       <script type="application/json" data-frames>
         [
-          {
-            "name": {{ product.title | json }},
-            "image": {{ picture | image_url: width: 1200 | json }},
-            "size": {{ meta.frame_size.value | json }},
-            "width": {{ meta.frame_width.value | json }}
-          }
+          {% render 'frame-fit-frame', product: product %}
           {%- for item in section.settings.more.products limit: 12 -%}
-            {%- assign other = item.metafields.custom -%}
-            {%- if item.id != product.id and other.tryon_image.value != blank -%}
-              ,{
-                "name": {{ item.title | json }},
-                "image": {{ other.tryon_image.value | image_url: width: 1200 | json }},
-                "size": {{ other.frame_size.value | json }},
-                "width": {{ other.frame_width.value | json }}
-              }
+            {%- if item.id != product.id and item.metafields.custom.tryon_image.value != blank -%}
+              , {% render 'frame-fit-frame', product: item %}
             {%- endif -%}
           {%- endfor -%}
         ]

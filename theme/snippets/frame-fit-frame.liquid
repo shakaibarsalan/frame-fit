@@ -1,0 +1,25 @@
+{%- comment -%}
+  One frame as JSON, for the list in sections/frame-fit.liquid.
+  The size comes from the metafield custom.frame_size. Without it, a size written in the
+  description is used, as many shops already have it there: "Size: 56□17".
+{%- endcomment -%}
+
+{%- liquid
+  assign meta = product.metafields.custom
+  assign size = meta.frame_size.value
+  if size == blank
+    assign parts = product.description | strip_html | split: '□'
+    if parts.size > 1
+      assign lens = parts[0] | strip | slice: -2, 2
+      assign bridge = parts[1] | strip | slice: 0, 2
+      assign size = lens | append: '-' | append: bridge
+    endif
+  endif
+-%}
+
+{
+  "name": {{ product.title | json }},
+  "image": {{ meta.tryon_image.value | image_url: width: 1200 | json }},
+  "size": {{ size | default: '' | json }},
+  "width": {{ meta.frame_width.value | default: 0 | json }}
+}
